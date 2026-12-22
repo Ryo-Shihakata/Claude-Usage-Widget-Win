@@ -13,8 +13,10 @@ const t = (i: number, o: number, cw = 0, cr = 0) => ({
 
 test('estimateCost: 完全一致・族名フォールバック・不明モデル', () => {
   assert.equal(estimateCost('claude-sonnet-4-6', t(1e6, 1e6)), 18)
-  assert.equal(estimateCost('claude-opus-9-9', t(1e6, 0, 1e6, 1e6)), 5 + 6.25 + 0.5)
-  assert.equal(estimateCost('claude-mythos-6', t(0, 1e6)), 50)
+  assert.equal(estimateCost('claude-opus-5-6', t(1e6, 1e6, 1e6, 1e6)), 4 + 20 + 5 + 0.2)
+  assert.equal(estimateCost('claude-opus-4-8', t(1e6, 0, 1e6, 1e6)), 5 + 6.25 + 0.5)
+  assert.equal(estimateCost('claude-opus-9-9', t(1e6, 0, 1e6, 1e6)), 4 + 5 + 0.2)
+  assert.equal(estimateCost('claude-mythos-6', t(0, 1e6)), 40)
   assert.equal(estimateCost('gpt-5', t(1e6, 1e6)), 0)
 })
 
